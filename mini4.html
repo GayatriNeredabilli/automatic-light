@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatic Street Light System</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(to bottom,#87CEEB,#1B2735);
+transition:1s;
+overflow:hidden;
+}
+
+.container{
+width:400px;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(10px);
+padding:25px;
+border-radius:20px;
+text-align:center;
+color:white;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+h1{
+margin-bottom:20px;
+}
+
+.sky{
+width:100%;
+height:220px;
+border-radius:15px;
+position:relative;
+overflow:hidden;
+background:linear-gradient(to bottom,#87CEEB,#E0F7FA);
+transition:1s;
+}
+
+.sun,.moon{
+position:absolute;
+width:60px;
+height:60px;
+border-radius:50%;
+top:20px;
+right:30px;
+transition:1s;
+}
+
+.sun{
+background:yellow;
+box-shadow:0 0 30px yellow;
+}
+
+.moon{
+background:white;
+box-shadow:0 0 20px white;
+display:none;
+}
+
+.pole{
+position:absolute;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:12px;
+height:120px;
+background:#444;
+}
+
+.arm{
+position:absolute;
+top:40px;
+left:6px;
+width:70px;
+height:6px;
+background:#444;
+}
+
+.light{
+position:absolute;
+top:40px;
+left:72px;
+width:22px;
+height:22px;
+border-radius:50%;
+background:#555;
+transition:0.5s;
+}
+
+.glow{
+position:absolute;
+top:62px;
+left:45px;
+width:80px;
+height:80px;
+background:rgba(255,255,0,0.5);
+border-radius:50%;
+filter:blur(20px);
+display:none;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+border-radius:8px;
+background:#00BCD4;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0097A7;
+}
+
+.status{
+margin-top:15px;
+font-size:18px;
+font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Automatic Street Light</h1>
+
+<div class="sky" id="sky">
+
+<div class="sun" id="sun"></div>
+<div class="moon" id="moon"></div>
+
+<div class="pole"></div>
+<div class="arm"></div>
+
+<div class="light" id="light"></div>
+<div class="glow" id="glow"></div>
+
+</div>
+
+<button onclick="toggleTime()">Change Time</button>
+
+<div class="status" id="status">
+Day Time - Light OFF
+</div>
+
+</div>
+
+<script>
+
+let night=false;
+
+function toggleTime(){
+
+const body=document.body;
+const sky=document.getElementById("sky");
+const sun=document.getElementById("sun");
+const moon=document.getElementById("moon");
+const light=document.getElementById("light");
+const glow=document.getElementById("glow");
+const status=document.getElementById("status");
+
+night=!night;
+
+if(night){
+
+body.style.background="linear-gradient(to bottom,#0f2027,#203a43,#2c5364)";
+sky.style.background="linear-gradient(to bottom,#00111f,#000)";
+sun.style.display="none";
+moon.style.display="block";
+
+light.style.background="yellow";
+light.style.boxShadow="0 0 25px yellow";
+glow.style.display="block";
+
+status.innerHTML="Night Time - Street Light ON";
+
+}else{
+
+body.style.background="linear-gradient(to bottom,#87CEEB,#1B2735)";
+sky.style.background="linear-gradient(to bottom,#87CEEB,#E0F7FA)";
+sun.style.display="block";
+moon.style.display="none";
+
+light.style.background="#555";
+light.style.boxShadow="none";
+glow.style.display="none";
+
+status.innerHTML="Day Time - Light OFF";
+
+}
+
+}
+
+setInterval(toggleTime,5000);
+
+</script>
+
+</body>
+</html>
